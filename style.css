@@ -1,0 +1,643 @@
+
+/* LIFE & TIMES — VISUAL FOUNDATION */
+
+:root {
+  --burgundy: #590812;
+  --burgundy-dark: #3d050c;
+  --cream: #f4eee2;
+  --paper: #f8f5ec;
+  --red: #a52a36;
+  --muted: #c9a9a2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* SUBTLE VERTICAL STRIPES */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.025) 0px,
+    rgba(255,255,255,0.025) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  z-index: 0;
+}
+
+/* MAIN LAYOUT */
+
+.experience {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: auto;
+  padding: 55px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* LEFT SECTION */
+
+.booth-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-style: italic;
+}
+
+.brand-caption,
+.eyebrow,
+.status,
+.privacy-note,
+.booth-footer {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.booth-content {
+  margin-top: 85px;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 4.5vw, 65px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+h1 i {
+  color: #d6aaa0;
+}
+
+#description {
+  color: #d5bbb5;
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+/* CAMERA */
+
+.camera-frame {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #241317;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+#camera {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1) scale(1.25);
+  filter: grayscale(100%) contrast(1.08)
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.camera-icon {
+  font-size: 35px;
+  color: var(--cream);
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+ font-size: 64px;
+color: #8b1e32;
+  text-shadow: 0 3px 20px #000;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.flash.active {
+  animation: camera-flash 0.35s ease-out;
+}
+
+@keyframes camera-flash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.status {
+  margin: 13px 0 20px;
+  font-size: 8px;
+}
+
+/* BUTTONS */
+
+.booth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+}
+
+.primary-button {
+  background: var(--cream);
+  color: var(--burgundy);
+  border: 1px solid var(--cream);
+  padding: 15px 22px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: 0.25s;
+}
+
+.primary-button:hover {
+  background: transparent;
+  color: var(--cream);
+}
+
+.secondary-button {
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: var(--cream);
+  padding: 15px 22px;
+  font-size: 10px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.privacy-note {
+  margin-top: 22px;
+  font-size: 8px;
+}
+
+.booth-footer {
+  margin-top: 65px;
+  font-size: 8px;
+}
+
+/* RIGHT SECTION */
+
+.music-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.music-heading {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.music-indicator {
+  font-size: 8px;
+}
+
+/* CD DISC */
+
+.disc-stage {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 30px 0;
+}
+
+.cd-disc {
+  position: absolute;
+  width: 86%;
+  aspect-ratio: 1;
+  right: 0;
+  top: 5%;
+  border-radius: 50%;
+
+  background-image: url("./assets/images/album cover.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  border: 8px solid rgba(255,255,255,0.8);
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.35),
+    inset 0 0 18px rgba(255,255,255,0.35);
+
+  animation: spin 12s linear infinite;
+  animation-play-state: paused;
+  overflow: hidden;
+}
+
+
+.cd-disc.playing {
+  animation-play-state: running;
+}
+
+.cd-inner {
+  display: block;
+  position: absolute;
+  width: 13%;
+  height: 13%;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+
+  background: #eee9df;
+  border: 4px solid rgba(255,255,255,0.9);
+
+  box-shadow:
+    0 0 0 2px rgba(0,0,0,0.15),
+    inset 0 1px 4px rgba(0,0,0,0.2);
+
+  z-index: 2;
+}
+
+.cd-label {
+  display: none;
+}
+
+.cd-number,
+.cd-center {
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* PHOTO OVERLAPPING THE CD */
+
+.photo-overlay {
+  position: absolute;
+  z-index: 3;
+  width: 61%;
+  left: 0;
+  top: 20%;
+  transform: rotate(-3deg);
+  transition: 0.5s ease;
+}
+
+.photo-paper {
+  background: var(--paper);
+  color: #5b4140;
+  padding: 10px 10px 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.photo-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: #e1dcd3;
+  overflow: hidden;
+}
+
+.photo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #927c74;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.photo-placeholder span {
+  font-size: 30px;
+}
+
+.photo-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.photo-caption span {
+  font-size: 10px;
+}
+
+/* MUSIC CONTROLS */
+
+.music-controls {
+  width: 100%;
+  padding: 25px 5px 0;
+  border-top: 1px solid rgba(255,255,255,0.25);
+}
+
+.track-label,
+.track-info p,
+.music-note {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+}
+
+.track-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+#play-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  color: var(--cream);
+  background: transparent;
+}
+
+.progress-area {
+  flex: 1;
+}
+
+.progress-track {
+  height: 2px;
+  background: rgba(255,255,255,0.3);
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cream);
+}
+
+.time-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+#volume {
+  width: 55px;
+  accent-color: var(--cream);
+}
+
+.music-note {
+  margin-top: 20px;
+  font-size: 7px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .experience {
+    grid-template-columns: 1fr;
+    padding: 35px 7%;
+    gap: 60px;
+  }
+
+  .booth-content {
+    margin-top: 55px;
+  }
+
+  .camera-frame {
+    max-width: 100%;
+  }
+
+  .music-section {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+  }
+
+  .booth-footer {
+    margin-top: 45px;
+  }
+}
+
+/* FINISHED PHOTO STRIP */
+
+.photo-image.has-result {
+  aspect-ratio: 1 / 3.05;
+}
+
+.photo-image.has-result img {
+  object-fit: contain;
+}
+
+.photo-overlay.strip-mode {
+  width: 36%;
+  top: 5%;
+  left: 0;
+}
+
+.photo-overlay.strip-mode .photo-paper {
+  padding: 5px 5px 9px;
+}
+
+.photo-overlay.strip-mode .photo-caption {
+  font-size: 6px;
+  margin-top: 6px;
+}
+
+#download-button {
+  display: inline-block;
+  text-decoration: none;
+}
+/* =================================
+   PERSONAL IMAGE + TYPOGRAPHY UPDATE
+================================= */
+
+/* BURGUNDY TEXTURE BACKGROUND */
+
+body {
+  background:
+    linear-gradient(rgba(45, 0, 8, 0.75), rgba(45, 0, 8, 0.75)),
+    url("./assets/images/burgundy%20texture.jpg") center center / cover fixed no-repeat;
+}
+
+/* Keep the subtle vertical texture overlay */
+
+body::before {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.025) 0px,
+    rgba(255,255,255,0.025) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+/* ALBUM COVER AS THE SPINNING CD */
+
+.cd-disc {
+  background: url("assets/images/album cover.jpeg") center center / cover no-repeat;
+  border: 2px solid rgba(255,255,255,0.65);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Remove the old CD center so the album artwork stays visible */
+
+
+/* MAKE SMALLER TEXT A LITTLE BIGGER */
+
+.brand-caption,
+.eyebrow,
+.status,
+.privacy-note,
+.booth-footer {
+  font-size: 10px;
+}
+
+#description {
+  font-size: 13px;
+}
+
+.camera-placeholder {
+  font-size: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  font-size: 11px;
+}
+
+.music-heading {
+  font-size: 10px;
+}
+
+.music-indicator {
+  font-size: 9px;
+}
+
+.photo-placeholder {
+  font-size: 9px;
+}
+
+.photo-caption {
+  font-size: 8px;
+}
+
+.photo-caption span {
+  font-size: 7px;
+}
+
+.track-label,
+.track-info p {
+  font-size: 9px;
+}
+
+.time-labels {
+  font-size: 9px;
+}
+
+.music-note {
+  font-size: 8px;
+}
+
+/* ENTER PHOTOBOOTH BUTTON INSIDE CAMERA FRAME */
+
+.camera-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  z-index: 2;
+}
+
+.camera-placeholder .primary-button {
+  margin-top: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life & Times — Digital Photobooth</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <main class="experience">
+
+    <!-- LEFT: PHOTOBOOTH -->
+    <section class="booth-section">
+
+      <header class="brand">
+        <span class="brand-name">Love is Blind</span>
+      </header>
+
+      <div class="booth-content">
+
+
+        <h1 id="main-title">
+          Capture a little<br>
+          piece of <i>love.</i>
+        </h1>
+
+        <p id="description">
+          Four photographs. One little lo.<br>
+          Take a moment and make it yours.
+        </p>
+
+        <!-- CAMERA -->
+      
+<div class="camera-frame" id="camera-frame">
+
+  <video id="camera" autoplay playsinline muted></video>
+
+  <div class="camera-placeholder" id="camera-placeholder">
+    <span class="camera-icon">✳</span>
+    <p>Your photo moment awaits.</p>
+
+    <button class="primary-button" id="enter-button">
+      ENTER PHOTOBOOTH
+    </button>
+  </div>
+
+  <div class="countdown" id="countdown"></div>
+  <div class="flash" id="flash"></div>
+
+
+</div>
+
+<div class="booth-actions">
+
+  <button id="capture-button" class="primary-button" hidden>
+    START SESSION ↗
+  </button>
+
+  <button id="retake-button" class="secondary-button" hidden>
+    RETAKE PHOTOS
+  </button>
+
+</div>
+
+<p id="status" class="status">
+  YOUR CAMERA IS READY WHEN YOU ARE.
+</p>
+
+
+</div>
+
+
+    
+
+    </section>
+
+
+    <!-- RIGHT: PERMANENT CD PLAYER -->
+    <section class="music-section">
+
+      <div class="music-heading">
+        <span> </span>
+        <span class="music-indicator">● AUDIO EXPERIENCE</span>
+      </div>
+
+      <div class="disc-stage">
+
+        <!-- CD -->
+        <div class="cd-disc" id="cd-disc">
+
+          <div class="cd-inner">
+            <div class="cd-label">
+              <span class="cd-small">LIFE & TIMES</span>
+              <span class="cd-number">SIDE A</span>
+              <span class="cd-center">✳</span>
+              <span class="cd-small">MEMORIES · VOL. 001</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PHOTO OVERLAPPING THE CD -->
+        <div class="photo-overlay" id="photo-overlay">
+
+          <div class="photo-paper">
+
+            <div class="photo-image">
+              <img id="result-image" alt="Your photobooth photos" hidden>
+
+              <div class="photo-placeholder" id="photo-placeholder">
+                <span>✳</span>
+                <p>YOUR PHOTO<br>WILL APPEAR HERE</p>
+              </div>
+            </div>
+
+            <div class="photo-caption">
+              @bxeeckayli
+              <span id="photo-date"></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MUSIC CONTROLS -->
+      <div class="music-controls">
+
+        <div class="track-info">
+          <span class="track-label">CURRENT TRACK</span>
+          <h2 id="track-title">Love Is Blind</h2>
+          <p>CODE KUNST · JUNG KOOK</p>
+        </div>
+
+        <div class="audio-controls">
+
+          <button id="play-button" aria-label="Play music">▶</button>
+
+          <div class="progress-area">
+            <div class="progress-track">
+              <div id="progress-fill"></div>
+            </div>
+
+            <div class="time-labels">
+              <span id="current-time">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+          </div>
+
+          <label class="volume-control" aria-label="Volume">
+            ♫
+            <input id="volume" type="range"
+                   min="0" max="1" step="0.05" value="0.7">
+          </label>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- KEEP AUDIO OUTSIDE THE CHANGING SCREEN -->
+ 
+<audio id="music" loop preload="metadata">
+  <source src="assets/music/selected-song.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
+
